@@ -113,7 +113,7 @@ export function starTunnelGame(source: string, nonce: string): string {
     title: STAR_TUNNEL_TITLE,
     description: STAR_TUNNEL_DESCRIPTION,
     url: STAR_TUNNEL_URL,
-    css: PORTRAIT_HINT_CSS + `\n#gameHome{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:35;background:white;border-radius:10px;padding:4px;display:inline-flex}#gameHome img{display:block;width:40px;height:40px;object-fit:contain}`,
+    css: PORTRAIT_HINT_CSS + `\n#gameHome{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:35;background:transparent;border-radius:10px;padding:0;display:inline-flex}#gameHome img{display:block;width:40px;height:40px;object-fit:contain}`,
   }
   return source
     .replace(/<title>[^<]*<\/title>/, () => '')
