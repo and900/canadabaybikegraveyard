@@ -113,13 +113,13 @@ export function starTunnelGame(source: string, nonce: string): string {
     title: STAR_TUNNEL_TITLE,
     description: STAR_TUNNEL_DESCRIPTION,
     url: STAR_TUNNEL_URL,
-    css: PORTRAIT_HINT_CSS,
+    css: PORTRAIT_HINT_CSS + `\n#gameHome{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:35;background:white;border-radius:10px;padding:4px;display:inline-flex}#gameHome img{display:block;width:40px;height:40px;object-fit:contain}`,
   }
   return source
     .replace(/<title>[^<]*<\/title>/, () => '')
     .replace(/<meta name="viewport"[^>]*>/, () => head(nonce, page))
     .replace('<script>', () => `<script nonce="${nonce}">`)
-    .replace('</body>', () => '<div id="turn">Turn your device sideways for the best view</div>\n</body>')
+    .replace('</body>', () => '<a id="gameHome" href="/g" aria-label="Back to Games Centre" title="Back to Games Centre"><img src="/images/logo.png" alt=""></a><div id="turn">Turn your device sideways for the best view</div>\n</body>')
 }
 
 /** The main menu: a small page with no script, whose Launch tile opens the game. */
