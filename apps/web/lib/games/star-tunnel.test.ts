@@ -1,12 +1,19 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { STAR_TUNNEL_DESCRIPTION, STAR_TUNNEL_TITLE, starTunnelPage } from './star-tunnel'
+import {
+  STAR_TUNNEL_DESCRIPTION,
+  STAR_TUNNEL_MENU_TITLE,
+  STAR_TUNNEL_TITLE,
+  starTunnelGame,
+  starTunnelMenu,
+} from './star-tunnel'
 
 const source = readFileSync(join(import.meta.dirname, 'star-tunnel-game.html'), 'utf8')
+const script = (text: string) => text.slice(text.indexOf('<script') + 1).match(/>\(\(\)=>[\s\S]*?<\/script>/)?.[0]
 
-describe('Star Tunnel page', () => {
-  const html = starTunnelPage(source, 'NONCE123')
+describe('Star Tunnel game page (/g/star-tunnel)', () => {
+  const html = starTunnelGame(source, 'NONCE123')
 
   it('has its own title, description and picture', () => {
     expect(html).toContain(`<title>${STAR_TUNNEL_TITLE}</title>`)
@@ -15,20 +22,12 @@ describe('Star Tunnel page', () => {
     expect(html.match(/<title>/g)).toHaveLength(1)
   })
 
-  it('puts the request nonce on every inline script', () => {
-    const tags = html.match(/<script[^>]*>/g) ?? []
-    expect(tags).toHaveLength(2)
-    for (const tag of tags) expect(tag).toBe('<script nonce="NONCE123">')
-  })
-
-  it('shows the menu with the three choices', () => {
-    expect(html).toContain('id="menuLaunch"')
-    expect(html).toContain('href="/c/new"')
-    expect(html).toContain('href="/"')
+  it('puts the request nonce on the game script, and shows no menu', () => {
+    expect(html.match(/<script[^>]*>/g)).toEqual(['<script nonce="NONCE123">'])
+    expect(html).not.toContain('menuLaunch')
   })
 
   it('keeps the game as supplied: its script is untouched', () => {
-    const script = (text: string) => text.slice(text.indexOf('<script') + 1).match(/>\(\(\)=>[\s\S]*?<\/script>/)?.[0]
     expect(script(html)).toBe(script(source))
   })
 
@@ -39,6 +38,22 @@ describe('Star Tunnel page', () => {
   })
 
   it('refuses a game file that is not the shape it expects', () => {
-    expect(() => starTunnelPage('<html></html>', 'n')).toThrow()
+    expect(() => starTunnelGame('<html></html>', 'n')).toThrow()
+  })
+})
+
+describe('Star Tunnel menu (/w/star-tunnel)', () => {
+  const html = starTunnelMenu('NONCE123')
+
+  it('has three choices: the game, the card maker and Community Watch', () => {
+    expect(html).toContain('href="/g/star-tunnel"')
+    expect(html).toContain('href="/c/new"')
+    expect(html).toContain('href="/"')
+    expect(html).toContain(`<title>${STAR_TUNNEL_MENU_TITLE}</title>`)
+  })
+
+  it('has no script and nothing from other sites', () => {
+    expect(html).not.toMatch(/<script/i)
+    expect(html).not.toMatch(/src="https?:|href="https?:\/\/(?!www\.allmythingsonline\.com)/i)
   })
 })
