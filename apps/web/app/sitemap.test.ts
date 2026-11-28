@@ -7,6 +7,7 @@ describe('the sitemap and robots.txt', () => {
     const urls = sitemap().map((page) => page.url)
     expect(urls).toContain(`${SITE}/`)
     expect(urls).toContain(`${SITE}/map`)
+    expect(urls).toContain(`${SITE}/g/star-tunnel`)
     expect(urls).toContain(`${SITE}/c/new`)
     for (const url of urls) {
       expect(url.startsWith('https://www.allmythingsonline.com/')).toBe(true)

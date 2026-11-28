@@ -1,5 +1,9 @@
+import type { Metadata } from 'next'
 import { Footer } from '@/components/Footer'
 import { MapScreen } from '@/components/MapScreen'
+
+// The map's own address, now that the home page is the menu.
+export const metadata: Metadata = { alternates: { canonical: '/map' } }
 
 /** The map screen. Its shell never waits for data, so first paint is fast (§11.2). */
 export default function Home() {
