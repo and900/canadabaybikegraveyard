@@ -2,3 +2,5 @@
 pnpm-lock.yaml
 packages/shared/data/
 apps/web/public/google*.html
+# The supplied game, kept exactly as it came.
+apps/web/lib/games/star-tunnel-game.html
