@@ -47,7 +47,7 @@ export function CardCorners() {
               <Link href="/c/new">Create your own card</Link>
             </p>
             <p>
-              Also from us: <Link href="/">Canada Bay Community Watch</Link>, a free map for reporting abandoned
+              Also from us: <Link href="/map">Canada Bay Community Watch</Link>, a free map for reporting abandoned
               e-bikes, parking obstructions, graffiti and damaged roads and footpaths in the City of Canada Bay.
             </p>
             <p>

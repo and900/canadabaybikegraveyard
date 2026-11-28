@@ -24,7 +24,7 @@ export function Header() {
         />
         <path fill="#6b7683" d="M10 4h3v1H10zM4 5h3v1H4zM11 5h1v1H11z" />
       </svg>
-      <Link href="/" className="flex min-h-11 flex-1 items-center leading-tight font-bold">
+      <Link href="/map" className="flex min-h-11 flex-1 items-center leading-tight font-bold">
         <span>
           Canada Bay <span className="whitespace-nowrap">Community Watch</span>
         </span>

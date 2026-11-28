@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { withCategory } from '@/lib/use-category'
 
 const VIEWS = [
-  { href: '/', label: 'Map' },
+  { href: '/map', label: 'Map' },
   { href: '/list', label: 'List' },
 ] as const
 

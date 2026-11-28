@@ -159,7 +159,7 @@ test('a refusal that would come again, as from uploads paused after the form ope
 
 test('a card shows its photo, and passes axe', async ({ page }) => {
   const { id } = await tagWithPhoto(page)
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   await page.locator(`[data-tag="${id}"] button`).focus()
   await page.keyboard.press('Enter')
@@ -180,7 +180,7 @@ test('a card opened after its photo was hidden says so in its place, never showi
   page,
 }) => {
   const { id, photoId } = await tagWithPhoto(page)
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   // Hidden after the map had the live tags, so the card still asks for it.
   await sql(`UPDATE photos SET status = 'hidden' WHERE id = '${photoId}'`)

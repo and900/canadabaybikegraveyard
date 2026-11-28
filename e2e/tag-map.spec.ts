@@ -152,7 +152,7 @@ test.describe('placing the pin', () => {
     test.skip(({ isMobile }) => isMobile, 'the desktop project')
 
     test('moves the pin 10 m an arrow and 50 m with Shift, and Esc cancels', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/map')
       await expect(page.locator('[data-map-ready]')).toBeAttached()
       await tagButton(page).focus()
       await page.keyboard.press('Enter')
@@ -287,7 +287,7 @@ test.describe('the dialogs', () => {
   }) => {
     test.skip(!isMobile, 'the phone projects')
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     await page.addStyleTag({ content: ':root { font-size: 200% }' })
     await tagButton(page).click()
@@ -356,7 +356,7 @@ test.describe('Still there', () => {
     page.getByRole('listitem').filter({ has: page.getByRole('link', { name: new RegExp(street) }) })
 
   test('on the card: Still there restarts the 48 hours, and there is no Removed', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     // By keyboard, as on a phone this pin overlaps others and a tap opens the chooser.
     await page.getByRole('button', { name: /Llewellyn St, Marrickville/ }).focus()
@@ -440,7 +440,7 @@ test.describe('a tag from start to end', () => {
 
   test('by keyboard: add it, mark it Still there, and undo a removal in the admin', async ({ page, isMobile }) => {
     test.skip(isMobile, 'the desktop project')
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     await tagButton(page).focus()
     await page.keyboard.press('Enter')

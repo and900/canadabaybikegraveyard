@@ -1,6 +1,7 @@
 import { starTunnelMenu } from '@/lib/games/star-tunnel'
 
-// The Junior Space Academy menu: a small page of its own, outside the site's layout (no header or footer).
+// The home page: a small menu of its own, outside the site's layout (no header or footer). Its three choices are the
+// Star Tunnel game, the Christmas card maker and the Community Watch map, which is at /map.
 export const dynamic = 'force-dynamic'
 
 export function GET(request: Request) {

@@ -75,7 +75,7 @@ async function throttle(page: Page, cpu: boolean) {
   })
 }
 
-for (const path of ['/', '/list', `/tag/${LLEWELLYN_ST}`]) {
+for (const path of ['/map', '/list', `/tag/${LLEWELLYN_ST}`]) {
   test(`${path} stays inside the JavaScript and font budgets`, async ({ page }) => {
     const requests = recordRequests(page)
     const html = await (await page.goto(path, { waitUntil: 'networkidle' }))!.text()
@@ -83,7 +83,7 @@ for (const path of ['/', '/list', `/tag/${LLEWELLYN_ST}`]) {
 
     // The page's own scripts are named in its HTML. Only the map screen loads more, after first paint, and the
     // other pages must never load the map: every script they run counts.
-    const scripts = rows.filter((row) => row.type === 'script' && (path !== '/' || html.includes(row.url.pathname)))
+    const scripts = rows.filter((row) => row.type === 'script' && (path !== '/map' || html.includes(row.url.pathname)))
     expect(sum(scripts), 'JavaScript bytes before the map').toBeLessThanOrEqual(JS_BEFORE_MAP)
     const fonts = rows.filter((row) => row.type === 'font')
     expect(fonts).toHaveLength(FONT_FILES)
@@ -96,7 +96,7 @@ for (const path of ['/', '/list', `/tag/${LLEWELLYN_ST}`]) {
 // 42586706684) for a reason a phone doesn't have. The byte and request gates keep the full profile.
 test('the map is ready in time over 4G', async ({ page }) => {
   await throttle(page, false)
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached({ timeout: 30_000 })
   const ready = await page.evaluate(() => performance.getEntriesByName('map-ready')[0]!.startTime)
   test.info().annotations.push({ type: 'measured', description: `map ready ${Math.round(ready)} ms` })
@@ -106,7 +106,7 @@ test('the map is ready in time over 4G', async ({ page }) => {
 test('a mid-range phone over 4G loads the map from a 300 KB bundle and 40 tiles', async ({ page }) => {
   await throttle(page, true)
   const requests = recordRequests(page)
-  const html = await (await page.goto('/'))!.text()
+  const html = await (await page.goto('/map'))!.text()
   await expect(page.locator('[data-map-ready]')).toBeAttached({ timeout: 30_000 })
   const rows = await requests()
 
@@ -128,9 +128,9 @@ test('a mid-range phone over 4G loads the map from a 300 KB bundle and 40 tiles'
 })
 
 /** Times each interaction from input to the next paint, with Event Timing, once the page (and any map) is ready. */
-async function interactionTimer(page: Page, path = '/') {
+async function interactionTimer(page: Page, path = '/map') {
   await page.goto(path)
-  if (path === '/') await expect(page.locator('[data-map-ready]')).toBeAttached({ timeout: 30_000 })
+  if (path === '/map') await expect(page.locator('[data-map-ready]')).toBeAttached({ timeout: 30_000 })
   await page.evaluate(() => {
     const durations: number[] = ((window as unknown as { durations: number[] }).durations = [])
     new PerformanceObserver((list) => {

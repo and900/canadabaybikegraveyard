@@ -9,7 +9,7 @@ export default function NotFound() {
       <h1 className="text-2xl font-bold">Page not found</h1>
       <p className="mt-3">
         There&apos;s nothing at this address. Try the{' '}
-        <Link href="/" className="underline">
+        <Link href="/map" className="underline">
           map
         </Link>{' '}
         or the{' '}

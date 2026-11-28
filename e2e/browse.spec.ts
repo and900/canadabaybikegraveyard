@@ -32,7 +32,7 @@ async function clickNortonAndMarion(page: Page, isMobile: boolean) {
 test.beforeEach(() => resetDb())
 
 test('counts the live tags by operator, and drops one that expires at the next refresh', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.getByRole('heading', { name: '14 bikes in the graveyard' })).toBeVisible()
   await expect(page.getByText('Tags disappear 48 hours after the last sighting.')).toBeVisible()
   await expect(page.getByRole('list', { name: 'Key' }).getByRole('listitem')).toHaveText([
@@ -66,7 +66,7 @@ test('keeps the newest tags when an older refresh answers last', async ({ page }
     await released
     await route.fulfill({ response })
   })
-  await page.goto('/')
+  await page.goto('/map')
   await firstSeen
 
   await sql(`UPDATE tags SET expires_at = now() WHERE id = '${LLEWELLYN_ST}'`)
@@ -82,7 +82,7 @@ test('keeps the newest tags when an older refresh answers last', async ({ page }
 })
 
 test('fits the map screen to the viewport, so the page never scrolls while the map shows', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   const [scrollHeight, clientHeight] = await page.evaluate(() => [
     document.documentElement.scrollHeight,
@@ -96,7 +96,7 @@ test('offers the list when the tiles fail to load', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.route('**/*.pmtiles', (route) => route.abort())
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.getByText("The map couldn't load.")).toHaveText("The map couldn't load. Use the list instead.")
   await expectNoAxeViolations(page)
   const list = page.getByRole('link', { name: 'Use the list instead.' })
@@ -117,7 +117,7 @@ test('keeps the preview framed in the outside grey, with the loading bike over i
     await held
     await route.continue()
   })
-  await page.goto('/')
+  await page.goto('/map')
   const loading = page.getByRole('region', { name: 'Map' }).getByRole('status')
   await expect(loading.getByText('Map loading')).toBeVisible()
   await expect(loading.getByText('Turn on JavaScript')).toBeHidden()
@@ -204,7 +204,7 @@ for (const viewport of [
               `(gen_random_uuid(), ${lat}, ${lng}, 'Edge', '${side} St', 'lime', 'damaged', now(), now() + interval '1 day')`,
           )
           .join(', ')}`)
-      await page.goto('/')
+      await page.goto('/map')
       await expect(page.locator('[data-map-ready]')).toBeAttached()
 
       const map = (await page.getByRole('region', { name: 'Map', exact: true }).boundingBox())!
@@ -228,7 +228,7 @@ test('keeps every map control in sight and the count above the fold at twice the
   browserName,
 }) => {
   test.skip(browserName !== 'webkit', 'the iPhone project')
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   // The largest text a phone's settings allow, which scales every rem.
   await page.addStyleTag({ content: ':root { font-size: 200% }' })
@@ -264,7 +264,7 @@ test.describe('pins', () => {
     page.getByRole('region', { name: 'Map', exact: true }).getByRole('button', { name: /e-bike/ })
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
   })
 
@@ -403,7 +403,7 @@ test.describe('pins', () => {
 
 test.describe('the tag card', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
   })
 
@@ -548,7 +548,7 @@ test.describe('the desktop panel', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop only')
 
   test("lists the tags beside the map, and opens a row's card in place, outlining its pin", async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     const panel = page.locator('#sheet')
     expect((await panel.boundingBox())!).toMatchObject({ x: 0, width: 380 })

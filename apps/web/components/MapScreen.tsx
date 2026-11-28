@@ -320,7 +320,7 @@ export function MapScreen() {
             />
             {/* The panel has room for the list itself, so it needs no List toggle (§13). */}
             <div className="wide:hidden">
-              <ViewToggle current="/" category={category} />
+              <ViewToggle current="/map" category={category} />
             </div>
             {tags && (
               <div className="hidden wide:block">

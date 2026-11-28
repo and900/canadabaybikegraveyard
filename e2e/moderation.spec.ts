@@ -20,7 +20,7 @@ const reports = () => sql('SELECT reason::text FROM photo_reports')
 
 /** Opens a tag's card on the map from its pin, as the keyboard does, once its photo has loaded. */
 async function openCard(page: Page, id: string) {
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   await page.locator(`[data-tag="${id}"] button`).focus()
   await page.keyboard.press('Enter')
@@ -141,7 +141,7 @@ test('a photo restored after it was reported shows again on a page left and come
 
   // Away and back inside the site, so the page's code stays loaded.
   await page.getByRole('banner').getByRole('link', { name: 'The Canada Bay E-bike Graveyard' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page).toHaveURL('/map')
   await page.goBack()
   await thumbnailLoaded(page)
   await expect(reportLink(page)).toBeVisible()

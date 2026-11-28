@@ -27,7 +27,7 @@ export default function SamplePage() {
         last sighting; the other problems, 7 days.
       </p>
       <p>
-        <a href="/">Back to the map</a>
+        <a href="/map">Back to the map</a>
       </p>
     </>
   )

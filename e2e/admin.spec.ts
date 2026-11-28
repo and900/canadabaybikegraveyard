@@ -35,7 +35,7 @@ const publicStatus = async (page: Page, photoId: string) =>
   (await page.request.get(`http://localhost:3000/photo/${photoId}/thumb`)).status()
 
 test('lists the recent tags and passes axe on both screens', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page).toHaveURL('/tags')
   await expect(page.getByText('No removed tags.')).toBeVisible()
   await expect(region(page, 'Recent tags').getByRole('row')).toHaveCount(1 + 14)

@@ -116,7 +116,7 @@ test.describe('Notify the service provider?', () => {
   })
 
   test("is on a pin's card too, by keyboard, writing to that tag's operator", async ({ page, isMobile }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     await page.locator(`[data-tag="${MARION_ST}"] button`).focus()
     await page.keyboard.press('Enter')
@@ -154,7 +154,7 @@ test.describe('Notify the service provider?', () => {
   }) => {
     test.skip(browserName !== 'webkit', 'the iPhone project')
     await page.setViewportSize({ width: 320, height: 568 })
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     await page.addStyleTag({ content: 'html { font-size: 200% }' })
     await page.locator(`[data-tag="${LLEWELLYN_ST}"] button`).focus()

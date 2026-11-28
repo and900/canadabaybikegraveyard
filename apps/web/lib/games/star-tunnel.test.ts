@@ -42,13 +42,13 @@ describe('Star Tunnel game page (/g/star-tunnel)', () => {
   })
 })
 
-describe('Star Tunnel menu (/w/star-tunnel)', () => {
+describe('Star Tunnel menu (the home page)', () => {
   const html = starTunnelMenu('NONCE123')
 
   it('has three choices: the game, the card maker and Community Watch', () => {
     expect(html).toContain('href="/g/star-tunnel"')
     expect(html).toContain('href="/c/new"')
-    expect(html).toContain('href="/"')
+    expect(html).toContain('href="/map"')
     expect(html).toContain(`<title>${STAR_TUNNEL_MENU_TITLE}</title>`)
   })
 

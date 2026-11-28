@@ -29,9 +29,9 @@ async function cameraPhoto(page: Page) {
 }
 
 /** Opens `path` and takes a photo there. */
-async function takePhoto(page: Page, path: '/' | '/list' = '/') {
+async function takePhoto(page: Page, path: '/map' | '/list' = '/map') {
   await page.goto(path)
-  if (path === '/') await expect(page.locator('[data-map-ready]')).toBeAttached()
+  if (path === '/map') await expect(page.locator('[data-map-ready]')).toBeAttached()
   await camera(page).setInputFiles(await cameraPhoto(page))
 }
 
@@ -58,7 +58,7 @@ async function placeSpot(page: Page) {
 }
 
 test('shows on phones only, as the green button, and not while uploads are paused', async ({ page, isMobile }) => {
-  for (const path of ['/', '/list']) {
+  for (const path of ['/map', '/list']) {
     await page.goto(path)
     await expect(camera(page)).toHaveAttribute('capture', 'environment')
     await expect(camera(page)).toHaveAttribute('accept', 'image/jpeg,image/png,image/webp')
@@ -75,7 +75,7 @@ test('shows on phones only, as the green button, and not while uploads are pause
     // On /list the two sit side by side on a 390 px phone (§4.3).
     if (isMobile && path === '/list') expect((await label.boundingBox())!.y).toBe(box.y)
     // On the map screen, Map and List line up with the button on their row: the same top and the same height.
-    if (isMobile && path === '/') {
+    if (isMobile && path === '/map') {
       const map = (await page.getByRole('link', { name: 'Map', exact: true }).boundingBox())!
       expect([map.y, map.height]).toEqual([box.y, box.height])
     }
@@ -83,7 +83,7 @@ test('shows on phones only, as the green button, and not while uploads are pause
   }
 
   await sql('UPDATE site_state SET uploads_paused_at = now()')
-  for (const path of ['/', '/list']) {
+  for (const path of ['/map', '/list']) {
     await page.goto(path)
     await expect(camera(page)).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Tag a dumped bike' })).toHaveCSS('background-color', GREEN)
@@ -104,7 +104,7 @@ test.describe('on a phone', () => {
   test.describe('with an accurate position', () => {
     test.use({ permissions: ['geolocation'], geolocation: { ...LLEWELLYN_ST, accuracy: 15 } })
 
-    for (const path of ['/', '/list'] as const)
+    for (const path of ['/map', '/list'] as const)
       test(`on ${path}, opens the form with the street and the photo, and adds the tag there with its photo`, async ({
         page,
       }) => {

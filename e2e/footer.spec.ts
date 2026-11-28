@@ -3,7 +3,7 @@ import { expectNoAxeViolations, menu, menuButton, openSiteLink, resetDb, siteLin
 
 const LLEWELLYN_ST = '5eed0000-0000-4000-8000-000000000003'
 const ADDRESS = 'hello@allmythingsonline.com'
-const PAGES = ['/', '/list', `/tag/${LLEWELLYN_ST}`, '/why', '/privacy', '/accessibility', '/terms']
+const PAGES = ['/map', '/list', `/tag/${LLEWELLYN_ST}`, '/why', '/privacy', '/accessibility', '/terms']
 
 const footer = (page: Page) => page.getByRole('contentinfo')
 /** The Reduce motion switch, in the footer or, on a phone, in the header's menu, which this opens. */
@@ -62,7 +62,7 @@ test.describe('on a phone held upright', () => {
   test('opens from a 44 px button that reports its state, takes the focus in, and gives it back on Esc', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/map')
     const button = menuButton(page)
     await expect(button).toHaveAttribute('aria-controls', 'menu')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
@@ -93,7 +93,7 @@ test.describe('on a phone held upright', () => {
       menu(page).getByRole('link', { name: 'Privacy' }).click(),
     ])
     await expect(privacy).toHaveURL('/privacy')
-    await expect(page).toHaveURL('/')
+    await expect(page).toHaveURL('/map')
     await expect(menu(page)).toBeHidden()
     await expect(button).toHaveAttribute('aria-expanded', 'false')
   })
@@ -113,7 +113,7 @@ test('sits under the map screen, leaving the sheet whole and every map control i
   isMobile,
 }) => {
   test.skip(isMobile, 'a phone held upright has no footer')
-  await page.goto('/')
+  await page.goto('/map')
   await expect(page.locator('[data-map-ready]')).toBeAttached()
   const foot = (await footer(page).boundingBox())!
   const map = (await page.getByRole('region', { name: 'Map', exact: true }).boundingBox())!
@@ -130,7 +130,7 @@ const rows = (n: number) => n * 44 + (n - 1) * 8 + 2 * 5 + 1
 
 test('keeps to one row at 768 px wide, and to a fifth of the screen at twice the text size', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 })
-  await page.goto('/')
+  await page.goto('/map')
   expect((await footer(page).boundingBox())!.height).toBeCloseTo(rows(1), 0)
   await page.addStyleTag({ content: ':root { font-size: 200% }' })
   const foot = (await footer(page).boundingBox())!
@@ -146,7 +146,7 @@ test.describe('on a phone held sideways', () => {
   test.use({ viewport: { width: 750, height: 342 } })
 
   test('takes one row, so the map keeps room for its controls', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.locator('[data-map-ready]')).toBeAttached()
     expect((await footer(page).boundingBox())!.height).toBeLessThanOrEqual(rows(1))
     const map = (await page.getByRole('region', { name: 'Map', exact: true }).boundingBox())!
@@ -206,7 +206,7 @@ test.describe('Reduce motion', () => {
     }) => {
       await page.emulateMedia({ reducedMotion: os })
       await holdMap(page)
-      await page.goto('/')
+      await page.goto('/map')
       await (await toggle(page)).click()
       await expect(await toggle(page)).toHaveAttribute('aria-pressed', reduce)
       await expect(bike(page)).toHaveCSS('animation-name', turning)
@@ -228,7 +228,7 @@ test.describe('Reduce motion', () => {
     // Without its scripts the page never hydrates: only the inline one in <head> runs, and as an inline script there
     // it runs before any of the page is drawn.
     await page.route('**/_next/static/chunks/**/*.js', (route) => route.abort())
-    const html = await (await page.goto('/'))!.text()
+    const html = await (await page.goto('/map'))!.text()
     expect(html.slice(0, html.indexOf('</head>'))).toMatch(/<script nonce="[^"]+">try\{const c=localStorage/)
     await expect(bike(page)).toHaveCSS('animation-name', 'none')
     // The switch already looks pressed.
@@ -241,7 +241,7 @@ test.describe('Reduce motion', () => {
       ['reduce', false],
     ] as const) {
       await page.emulateMedia({ reducedMotion: os })
-      await page.goto('/')
+      await page.goto('/map')
       await expect(page.locator('[data-map-ready]')).toBeAttached()
       await (await toggle(page)).click()
       await expect(await toggle(page)).toHaveAttribute('aria-pressed', String(reduce))
@@ -299,7 +299,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 
   test('keeps its links working, in the menu too, and hides the switch, which needs it', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     const links = await siteLinks(page)
     await expect(links.getByRole('link', { name: /^Feedback/ })).toBeVisible()
     await expect(links.getByRole('button', { name: 'Reduce motion' })).toHaveCount(0)

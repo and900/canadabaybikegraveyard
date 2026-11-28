@@ -3,16 +3,16 @@
  *
  * /g/star-tunnel is the game alone: the file Andrew supplied (star-tunnel-game.html), kept exactly as it came, with a
  * page title and description, link-preview tags and the nonce the site's Content-Security-Policy needs for the game's
- * one inline script. /w/star-tunnel is the main menu, a small page of its own whose Launch tile opens the game.
+ * one inline script. The home page (/) is the main menu, a small page of its own whose Launch tile opens the game; the Community Watch map is at /map.
  * Neither adds advertising, analytics or requests to other sites; every picture is this site's own.
  */
 
 export const STAR_TUNNEL_URL = 'https://www.allmythingsonline.com/g/star-tunnel'
-export const STAR_TUNNEL_MENU_URL = 'https://www.allmythingsonline.com/w/star-tunnel'
+export const STAR_TUNNEL_MENU_URL = 'https://www.allmythingsonline.com/'
 export const STAR_TUNNEL_TITLE = 'Star Tunnel – Junior Space Academy'
 export const STAR_TUNNEL_DESCRIPTION =
   'A free space-flying game for kids and grandkids. Fly the spaceship, dodge asteroids, collect gold stars and earn your junior space pilot wings. No sign-up, no ads. Works on computers, iPhones and iPads.'
-export const STAR_TUNNEL_MENU_TITLE = 'Junior Space Academy – free space game and Christmas cards'
+export const STAR_TUNNEL_MENU_TITLE = 'allmythingsonline.com – space game, Christmas cards and Community Watch'
 export const STAR_TUNNEL_MENU_DESCRIPTION =
   'Play Star Tunnel, a free space-flying game for kids and grandkids, make a free Christmas card for someone you love, or visit Canada Bay Community Watch. No sign-up, no ads.'
 
@@ -92,7 +92,7 @@ const MENU_BODY = `
     <b>Make a Christmas card</b>
     <span>Free. Pick a design, type a name, send it.</span>
   </a>
-  <a class="tile watch" href="/">
+  <a class="tile watch" href="/map">
     <b>Canada Bay Community Watch</b>
     <span>Report and map e-bikes left in the wrong place.</span>
   </a>

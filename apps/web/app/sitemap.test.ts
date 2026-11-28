@@ -6,6 +6,7 @@ describe('the sitemap and robots.txt', () => {
   it('lists only public pages, on the www address', () => {
     const urls = sitemap().map((page) => page.url)
     expect(urls).toContain(`${SITE}/`)
+    expect(urls).toContain(`${SITE}/map`)
     expect(urls).toContain(`${SITE}/c/new`)
     for (const url of urls) {
       expect(url.startsWith('https://www.allmythingsonline.com/')).toBe(true)

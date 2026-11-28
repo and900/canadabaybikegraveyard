@@ -4,11 +4,12 @@ import type { MetadataRoute } from 'next'
 export const SITE = 'https://www.allmythingsonline.com'
 
 /** The public pages worth finding in a search. The card maker is one; not the cards themselves, the admin page or an individual report. */
-const PAGES = ['/', '/c/new', '/list', '/why', '/accessibility', '/privacy', '/terms']
+const PAGES = ['/', '/map', '/c/new', '/list', '/why', '/accessibility', '/privacy', '/terms']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({
     url: SITE + path,
-    changeFrequency: path === '/' || path === '/list' ? 'daily' : path === '/c/new' ? 'monthly' : 'yearly',
+    changeFrequency:
+      path === '/map' || path === '/list' ? 'daily' : path === '/' || path === '/c/new' ? 'monthly' : 'yearly',
   }))
 }

@@ -28,7 +28,7 @@ test.describe('the map screen shell', () => {
   }) => {
     const errors: string[] = []
     page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
-    await page.goto('/')
+    await page.goto('/map')
     await expect(page.getByRole('banner').getByRole('link', { name: 'The Canada Bay E-bike Graveyard' })).toBeVisible()
     await expect((await siteLinks(page)).getByRole('link', { name: 'Why this page exists' })).toBeVisible()
     await page.keyboard.press('Escape')
@@ -43,7 +43,7 @@ test.describe('the map screen shell', () => {
 
   test('is sent with the full CSP, a fresh nonce on every script, and the security headers', async ({ request }) => {
     const nonces: string[] = []
-    for (const response of [await request.get('/'), await request.get('/')]) {
+    for (const response of [await request.get('/map'), await request.get('/map')]) {
       const headers = response.headers()
       const csp = headers['content-security-policy'] ?? ''
       const nonce = csp.match(/'nonce-([^']+)'/)?.[1] ?? ''
@@ -61,7 +61,7 @@ test.describe('the map screen shell', () => {
   })
 
   test('gives a new visitor a random cookie once, which only the server can read', async ({ page }) => {
-    const first = await page.goto('/')
+    const first = await page.goto('/map')
     // Over HTTPS, as on Vercel, it is Secure too (proxy.test.ts).
     expect(await first?.headerValue('set-cookie')).toMatch(
       /^iwb_v=[\w-]{22}; Path=\/; Expires=[^;]+; Max-Age=31536000; HttpOnly; SameSite=lax$/,
@@ -74,7 +74,7 @@ test.describe('the map screen shell', () => {
 
   test('shows a 3 px focus ring on the header link', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Tab moves through links on desktop browsers')
-    await page.goto('/')
+    await page.goto('/map')
     const home = page.getByRole('link', { name: 'The Canada Bay E-bike Graveyard' })
     while (!(await home.evaluate((link) => link === document.activeElement))) await page.keyboard.press('Tab')
     await expect(home).toHaveCSS('outline-width', '3px')
@@ -82,7 +82,7 @@ test.describe('the map screen shell', () => {
   })
 
   test('has a skip link that takes the focus past the map to the list', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/map')
     await page.getByRole('link', { name: 'Skip to the list' }).press('Enter')
     await expect(page.locator('#sheet')).toBeFocused()
   })
@@ -90,7 +90,7 @@ test.describe('the map screen shell', () => {
 
 test('pages reflow at 320 px wide with no horizontal scroll, at twice the text size too', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const path of ['/', '/list', `/tag/${LLEWELLYN_ST}`, '/privacy', '/accessibility']) {
+  for (const path of ['/map', '/list', `/tag/${LLEWELLYN_ST}`, '/privacy', '/accessibility']) {
     await page.goto(path)
     for (const size of ['100%', '200%']) {
       await page.addStyleTag({ content: `:root { font-size: ${size} }` })
@@ -153,7 +153,7 @@ test.describe('the list', () => {
     })
 
     test('says the map needs it, in place of a map that would never finish loading', async ({ page }) => {
-      await page.goto('/')
+      await page.goto('/map')
       const status = page.getByRole('region', { name: 'Map' }).getByRole('status')
       await expect(status.getByText('Turn on JavaScript to see the map.')).toBeVisible()
       await expect(status.getByText('Map loading')).toBeHidden()
