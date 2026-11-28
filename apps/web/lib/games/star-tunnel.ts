@@ -12,7 +12,7 @@ export const STAR_TUNNEL_MENU_URL = 'https://www.allmythingsonline.com/'
 export const STAR_TUNNEL_TITLE = 'Star Tunnel – Junior Space Academy'
 export const STAR_TUNNEL_DESCRIPTION =
   'A free space-flying game for kids and grandkids. Fly the spaceship, dodge asteroids, collect gold stars and earn your junior space pilot wings. No sign-up, no ads. Works on computers, iPhones and iPads.'
-export const STAR_TUNNEL_MENU_TITLE = 'allmythingsonline.com – space game, Christmas cards and Community Watch'
+export const STAR_TUNNEL_MENU_TITLE = 'allmythingsonline.com – Games, Christmas cards and Community Watch'
 export const STAR_TUNNEL_MENU_DESCRIPTION =
   'Play Star Tunnel, a free space-flying game for kids and grandkids, make a free Christmas card for someone you love, or visit Canada Bay Community Watch. No sign-up, no ads.'
 
@@ -79,14 +79,14 @@ h1{margin:0;text-align:center;font-size:clamp(30px,min(8vh,11vw),72px);line-heig
 `
 
 const MENU_BODY = `
-<h1>Star Tunnel</h1>
-<p class="sub">Junior Space Academy</p>
-<p class="rotate">Turn your phone or tablet sideways for the best view.</p>
+<h1>All My Things Online</h1>
+<p class="sub">Play · Create · Connect</p>
+
 <main class="tiles">
-  <a class="tile launch" href="/g/star-tunnel">
-    <b>Fly the spaceship</b>
-    <span>Dodge the rocks, grab the gold stars and become a junior space pilot.</span>
-    <span class="go">▶ Launch</span>
+  <a class="tile launch" href="/g">
+    <b>Games Centre</b>
+    <span>Play Star Tunnel, Dino’s Maths Adventure and more.</span>
+    <span class="go">▶ Choose a game</span>
   </a>
   <a class="tile cards" href="/c/new">
     <b>Make a Christmas card</b>
@@ -97,7 +97,7 @@ const MENU_BODY = `
     <span>Report and map e-bikes left in the wrong place.</span>
   </a>
 </main>
-<p class="hint">Mouse, finger or arrow keys to steer · Space to boost</p>`
+`
 
 /** The game alone, for one request. `nonce` is the request's CSP nonce (proxy.ts). */
 export function starTunnelGame(source: string, nonce: string): string {
