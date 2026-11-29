@@ -10,6 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({
     url: SITE + path,
     changeFrequency:
-      path === '/map' || path === '/list' ? 'daily' : path === '/' || path === '/c/new' || path === '/g/star-tunnel' ? 'monthly' : 'yearly',
+      path === '/map' || path === '/list'
+        ? 'daily'
+        : path === '/' || path === '/c/new' || path === '/g/star-tunnel'
+          ? 'monthly'
+          : 'yearly',
   }))
 }

@@ -15,7 +15,8 @@ export default withBotId({
     '/c/[code]/opengraph-image': ['./lib/cards-assets/**'],
     '/c/og': ['./lib/cards-assets/**'],
     // The game page reads its game file from disk.
-    '/g/star-tunnel': ['./lib/games/**'],
+    '/g/*': ['./lib/games/**'],
+    '/g/\\[\\[\\.\\.\\.game\\]\\]': ['./lib/games/**'],
   },
   // pmtiles' fallback inflater, which no supported browser needs (see map/no-fflate.ts).
   turbopack: { resolveAlias: { fflate: { browser: './map/no-fflate.ts' } } },

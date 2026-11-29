@@ -54,22 +54,6 @@ export default async function Page({ params }: Props) {
           height={675}
           style={{ width: '100%', height: 'auto', borderRadius: 16 }}
         />
-        <p style={{ marginTop: 20 }}>Turn up the sound and enjoy!</p>
-        <a
-          href={path + '/movie'}
-          style={{
-            display: 'inline-block',
-            background: '#ffd34e',
-            color: '#101827',
-            padding: '14px 30px',
-            borderRadius: 12,
-            fontWeight: 700,
-            marginTop: 12,
-            textDecoration: 'none',
-          }}
-        >
-          Watch Movie ▶
-        </a>
       </section>
     </main>
   )
