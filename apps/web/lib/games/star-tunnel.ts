@@ -107,7 +107,13 @@ export function starTunnelGame(source: string, nonce: string): string {
   source = source.replace(starCatchBefore, starCatchAfter)
     .replace("cx.strokeStyle=locked?'#ffdc57':'#75ffba'", "cx.strokeStyle='#ffdc57'")
     .replace('Keep looking out for gold stars!', 'Aim the yellow circle at a gold star to catch it!')
-    .replace('Version 4.8.1 ·', 'Version 4.9.1 ·')
+    .replace("repeatVoice.onclick=()=>{const msg=lastVoice||'Tap the screen to start your space adventure!';stopVoice();lastVoice='';announce(msg,4);};", "function updateSoundButton(){repeatVoice.textContent=muted?'🔇':'🔊';repeatVoice.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off');repeatVoice.setAttribute('aria-pressed',String(!muted));}function toggleSound(){muted=!muted;if(muted){stopVoice();if(engine)engine.master.gain.setTargetAtTime(0,Dn.currentTime,.03);}updateSoundButton();}repeatVoice.onclick=e=>{e.stopPropagation();toggleSound();};updateSoundButton();")
+    .replace("repeatVoice.style.cssText='position:fixed;left:12px;top:48px;", "repeatVoice.style.cssText='position:fixed;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 72px);")
+    .replace("if(i.key.toLowerCase()===\"m\"&&!i.repeat)muted=!muted;", "if(i.key.toLowerCase()===\"m\"&&!i.repeat)toggleSound();")
+    .replace("function Ba(i,t,e=\"sine\",n=.12,s=0){if(!Dn)return;", "function Ba(i,t,e=\"sine\",n=.12,s=0){if(!Dn||muted)return;")
+    .replace("function bang(){if(!Dn)return;", "function bang(){if(!Dn||muted)return;")
+    .replace("addEventListener(\"pointerdown\",i=>{if(!tiltActive&&!autopilot)", "addEventListener(\"pointerdown\",i=>{if(i.target.closest?.(\"button,a,input,#flightPanel\"))return;if(!tiltActive&&!autopilot)")
+    .replace('Version 4.8.1 ·', 'Version 4.9.2 ·')
   const scripts = source.match(/<script>/g) ?? []
   if (scripts.length !== 1) throw new Error(`Star Tunnel: expected one inline script, found ${scripts.length}`)
   if (
