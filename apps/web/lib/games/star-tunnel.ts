@@ -122,7 +122,8 @@ export function starTunnelGame(source: string, nonce: string): string {
     .replace("if('speechSynthesis' in window)speechSynthesis.cancel();", "if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();")
     .replace("updateSoundButton();}repeatVoice.onclick", "updateSoundButton();if(!muted){try{Dn??=new(window.AudioContext||window.webkitAudioContext);Dn.resume?.();initEngine()}catch(e){}lastVoice='';announce('Sound on, captain!',4);}}repeatVoice.onclick")
     .replace("repeatVoice.hidden=!junior;", "repeatVoice.hidden=false;")
-    .replace('Version 4.8.1 ·', 'Version 4.9.4 ·')
+    .replace(/function announce\(message,priority=1\)\{[\s\S]*?(?=let difficulty=0;)/, () => "function announce(message,priority=1){\n const el=ui('radioMessage');el.textContent=message;el.style.opacity=1;radioTime=5;\n if(muted||!('speechSynthesis' in window))return;\n const now=performance.now()/1000;\n if(message===lastVoice&&now-lastVoiceAt<7)return;\n if(priority<4&&now-lastVoiceAt<3)return;\n lastVoice=message;lastVoiceAt=now;\n try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='en-AU';u.rate=.88;window.speechSynthesis.speak(u)}catch(e){console.warn('Speech unavailable',e)}\n}\n")
+    .replace('Version 4.8.1 ·', 'Version 4.9.5 ·')
   const scripts = source.match(/<script>/g) ?? []
   if (scripts.length !== 1) throw new Error(`Star Tunnel: expected one inline script, found ${scripts.length}`)
   if (
