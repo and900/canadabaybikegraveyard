@@ -102,12 +102,12 @@ const MENU_BODY = `
 /** The game alone, for one request. `nonce` is the request's CSP nonce (proxy.ts). */
 export function starTunnelGame(source: string, nonce: string): string {
   const starCatchBefore = "h.mesh.rotation.x+=i*1.5,r&&!h.taken&&h.mesh.position.z>-1&&h.mesh.position.z<2&&Math.hypot(h.mesh.position.x-oe.x,h.mesh.position.y-oe.y)<([3.1,2.1,1.35][difficulty])&&(h.taken=!0,Nt.score+=50,Nt.gems+=1,xg(),on.remove(h.mesh));"
-  const starCatchAfter = "h.mesh.rotation.x+=i*1.5;if(r&&!h.taken&&h.mesh.visible&&h.mesh.position.z< -2){pi.updateMatrixWorld();const p=h.mesh.position.clone().project(pi),x=p.x*innerWidth/2,y=p.y*innerHeight/2;if(p.z>=-1&&p.z<=1&&Math.hypot(x,y)<=17){h.taken=true;Nt.score+=50;Nt.gems+=1;if(!muted)xg();spectacle(innerWidth/2+x,innerHeight/2-y,\"star\");on.remove(h.mesh);}}"
+  const starCatchAfter = "h.mesh.rotation.x+=i*1.5;if(r&&!h.taken&&h.mesh.position.z<0){pi.updateMatrixWorld();const p=h.mesh.position.clone().project(pi),x=p.x*innerWidth/2,y=p.y*innerHeight/2;if(p.z>=-1&&p.z<=1&&Math.hypot(x,y)<=32){h.taken=true;Nt.score+=50;Nt.gems+=1;if(!muted)xg();spectacle(innerWidth/2+x,innerHeight/2-y,\"star\");on.remove(h.mesh);}}"
   if (!source.includes(starCatchBefore)) throw new Error('Star Tunnel: star catch code not found')
   source = source.replace(starCatchBefore, starCatchAfter)
     .replace("cx.strokeStyle=locked?'#ffdc57':'#75ffba'", "cx.strokeStyle='#ffdc57'")
     .replace('Keep looking out for gold stars!', 'Aim the yellow circle at a gold star to catch it!')
-    .replace('Version 4.8.1 ·', 'Version 4.9 ·')
+    .replace('Version 4.8.1 ·', 'Version 4.9.1 ·')
   const scripts = source.match(/<script>/g) ?? []
   if (scripts.length !== 1) throw new Error(`Star Tunnel: expected one inline script, found ${scripts.length}`)
   if (
