@@ -116,7 +116,13 @@ export function starTunnelGame(source: string, nonce: string): string {
     .replace("stopVoice();lastVoice=\"\";nextCoach=0;", "stopVoice();lastVoice=\"\";if(!muted&&window.speechSynthesis){try{const welcome=new SpeechSynthesisUtterance('Ready, captain!');welcome.lang='en-AU';welcome.rate=.94;window.speechSynthesis.speak(welcome);}catch(e){}}nextCoach=0;")
     .replace("const token=++voiceToken; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);", "const token=++voiceToken; if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);")
     .replace("speechSynthesis.speak(u);setTimeout(done,", "speechSynthesis.resume();speechSynthesis.speak(u);setTimeout(done,")
-    .replace('Version 4.8.1 ·', 'Version 4.9.3 ·')
+    .replace("Dn??=new(window.AudioContext||window.webkitAudioContext),Dn.resume?.(),initEngine(),Nt.state!==\"play\"&&fl()});var xn=new Set;", "if(i.pointerType==='touch')return;startFlightAudio()});addEventListener('click',i=>{if(i.target.closest?.('button,a,input,#flightPanel'))return;if(Nt.state!=='play'||!Dn||Dn.state==='suspended')startFlightAudio()});function startFlightAudio(){try{Dn??=new(window.AudioContext||window.webkitAudioContext);Dn.resume?.();initEngine()}catch(e){}if(Nt.state!=='play')fl()}var xn=new Set;")
+    .replace("stopVoice();lastVoice=\"\";if(!muted&&window.speechSynthesis){try{const welcome=new SpeechSynthesisUtterance('Ready, captain!');welcome.lang='en-AU';welcome.rate=.94;window.speechSynthesis.speak(welcome);}catch(e){}}nextCoach=0;", "stopVoice();lastVoice=\"\";nextCoach=0;")
+    .replace("ll.hidden=!0,za()}function Mg()", "ll.hidden=!0,za();if(junior&&!muted)announce('Ready, captain! Prepare for launch.',4)}function Mg()")
+    .replace("if('speechSynthesis' in window)speechSynthesis.cancel();", "if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();")
+    .replace("updateSoundButton();}repeatVoice.onclick", "updateSoundButton();if(!muted){try{Dn??=new(window.AudioContext||window.webkitAudioContext);Dn.resume?.();initEngine()}catch(e){}lastVoice='';announce('Sound on, captain!',4);}}repeatVoice.onclick")
+    .replace("repeatVoice.hidden=!junior;", "repeatVoice.hidden=false;")
+    .replace('Version 4.8.1 ·', 'Version 4.9.4 ·')
   const scripts = source.match(/<script>/g) ?? []
   if (scripts.length !== 1) throw new Error(`Star Tunnel: expected one inline script, found ${scripts.length}`)
   if (
