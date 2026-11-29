@@ -134,6 +134,7 @@ export function starTunnelGame(source: string, nonce: string): string {
   return source
     .replace(/<title>[^<]*<\/title>/, () => '')
     .replace(/<meta name="viewport"[^>]*>/, () => head(nonce, page))
+    .replace('</head>', () => '<link rel="apple-touch-icon" sizes="180x180" href="/g/touch-icon?game=star-tunnel"></head>')
     .replace('<script>', () => `<script nonce="${nonce}">`)
     .replace('</body>', () => '<a id="gameHome" href="/g" aria-label="Back to Games Centre" title="Back to Games Centre"><img src="/images/logo.png" alt=""><span>HOME</span></a><div id="turn">Turn your device sideways for the best view</div>\n</body>')
 }
