@@ -113,7 +113,10 @@ export function starTunnelGame(source: string, nonce: string): string {
     .replace("function Ba(i,t,e=\"sine\",n=.12,s=0){if(!Dn)return;", "function Ba(i,t,e=\"sine\",n=.12,s=0){if(!Dn||muted)return;")
     .replace("function bang(){if(!Dn)return;", "function bang(){if(!Dn||muted)return;")
     .replace("addEventListener(\"pointerdown\",i=>{if(!tiltActive&&!autopilot)", "addEventListener(\"pointerdown\",i=>{if(i.target.closest?.(\"button,a,input,#flightPanel\"))return;if(!tiltActive&&!autopilot)")
-    .replace('Version 4.8.1 ·', 'Version 4.9.2 ·')
+    .replace("stopVoice();lastVoice=\"\";nextCoach=0;", "stopVoice();lastVoice=\"\";if(!muted&&window.speechSynthesis){try{const welcome=new SpeechSynthesisUtterance('Ready, captain!');welcome.lang='en-AU';welcome.rate=.94;window.speechSynthesis.speak(welcome);}catch(e){}}nextCoach=0;")
+    .replace("const token=++voiceToken; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);", "const token=++voiceToken; if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);")
+    .replace("speechSynthesis.speak(u);setTimeout(done,", "speechSynthesis.resume();speechSynthesis.speak(u);setTimeout(done,")
+    .replace('Version 4.8.1 ·', 'Version 4.9.3 ·')
   const scripts = source.match(/<script>/g) ?? []
   if (scripts.length !== 1) throw new Error(`Star Tunnel: expected one inline script, found ${scripts.length}`)
   if (
